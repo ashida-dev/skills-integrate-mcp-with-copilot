@@ -8,11 +8,34 @@
   </head>
   <body>
     <header>
-      <h1>Mergington High School</h1>
-      <h2>Extracurricular Activities</h2>
+      <div class="header-content">
+        <div class="header-text">
+          <h1>Mergington High School</h1>
+          <h2>Extracurricular Activities</h2>
+        </div>
+        <div class="auth-section">
+          <div id="user-menu" class="user-menu hidden">
+            <span id="user-name"></span>
+            <button id="logout-btn" class="logout-btn">Logout</button>
+          </div>
+          <button id="login-btn" class="login-btn">
+            <span class="user-icon">👤</span>
+            Login
+          </button>
+        </div>
+      </div>
     </header>
 
     <main>
+      <!-- Authentication required message -->
+      <div id="auth-required-message" class="auth-message hidden">
+        <div class="message-box">
+          <h3>👨‍🏫 Teacher Login Required</h3>
+          <p>Only teachers can register and unregister students for activities.</p>
+          <p>Students can view current registrations without logging in.</p>
+        </div>
+      </div>
+
       <section id="activities-container">
         <h3>Available Activities</h3>
         <div id="activities-list">
@@ -23,6 +46,9 @@
 
       <section id="signup-container">
         <h3>Sign Up for an Activity</h3>
+        <div id="auth-required-signup" class="auth-required-notice hidden">
+          <p><strong>🔒 Authentication Required:</strong> Please login as a teacher to register students.</p>
+        </div>
         <form id="signup-form">
           <div class="form-group">
             <label for="email">Student Email:</label>
@@ -40,6 +66,35 @@
         <div id="message" class="hidden"></div>
       </section>
     </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Teacher Login</h3>
+          <button id="close-modal" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="login-form">
+            <div class="form-group">
+              <label for="username">Username:</label>
+              <input type="text" id="username" required placeholder="Enter your username" />
+            </div>
+            <div class="form-group">
+              <label for="password">Password:</label>
+              <input type="password" id="password" required placeholder="Enter your password" />
+            </div>
+            <button type="submit" class="login-submit-btn">Login</button>
+          </form>
+          <div id="login-message" class="hidden"></div>
+          <div class="login-info">
+            <p><strong>Default Credentials:</strong></p>
+            <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
+            <p>Username: <code>teacher1</code> | Password: <code>teach123</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <footer>
       <p>&copy; 2023 Mergington High School</p>

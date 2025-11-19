@@ -1,0 +1,12 @@
+{
+  "admin": {
+    "password": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "name": "Administrator", 
+    "role": "admin"
+  },
+  "teacher1": {
+    "password": "fec4c52cc32baba43b3ee0ae35b16c4e6aeb1edb06e32dd6b45a4e97bd8c5b45",
+    "name": "Mr. Smith",
+    "role": "teacher"
+  }
+}
